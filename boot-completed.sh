@@ -255,6 +255,9 @@ fi
 		sed -i \
 			-e "s|androidboot\.hwname[[:space:]]*=[[:space:]]*\"[^\"]*\"|androidboot.hwname = \"$product_name\"|g" \
 			-e "s|androidboot\.product\.hardware\.sku[[:space:]]*=[[:space:]]*\"[^\"]*\"|androidboot.product.hardware.sku = \"$product_name\"|g" \
+			-e '/androidboot\.verifiedbooterror/d' \
+			-e '/androidboot\.verifyerrorpart/d' \
+			-e 's|androidboot\.vbmeta\.device_state[[:space:]]*=[[:space:]]*"unlocked"|androidboot.vbmeta.device_state = "locked"|g' \
 			$mntfolder/bootconfig
 	fi
 	
